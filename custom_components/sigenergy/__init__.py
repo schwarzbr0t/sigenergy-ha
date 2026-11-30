@@ -17,6 +17,7 @@ from homeassistant.core import (
 )
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.service import async_register_admin_service
 from homeassistant.util import dt as dt_util
 
 from .backfill import async_plan_backfill
@@ -108,7 +109,8 @@ def _async_register_services(hass: HomeAssistant) -> None:
             )
             await hass.config_entries.async_reload(entry.entry_id)
 
-    hass.services.async_register(
+    async_register_admin_service(
+        hass,
         DOMAIN,
         SERVICE_REFRESH_SYSTEMS,
         _handle_refresh_systems,
